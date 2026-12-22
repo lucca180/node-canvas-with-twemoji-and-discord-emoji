@@ -29,7 +29,7 @@ main();
 ## Dependencies
 
 - node-canvas [GitHub](https://github.com/Automattic/node-canvas)
-- twemoji-parser [GitHub](https://github.com/twitter/twemoji-parser)
+- @twemoji/parser [GitHub](https://github.com/jdecked/twemoji-parser)
 
 ## Licence
 

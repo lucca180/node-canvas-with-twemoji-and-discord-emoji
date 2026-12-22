@@ -47,35 +47,50 @@ module.exports = async function drawTextWithEmoji (
   // Drawing
   let currentWidth = 0;
 
-  for (let i = 0; i < textEntities.length; i++) {
-    const entity = textEntities[i];
-    if (typeof entity === 'string') {
-      // Common text case
-      if (fillType === 'fill') {
-        context.fillText(entity, textLeftMargin + x + currentWidth, y);
-      } else {
-        context.strokeText(entity, textLeftMargin + x + currentWidth, y);
-      }
+  // Squeeze the text horizontally to fit maxWidth, like the native fillText does
+  const scale = textWidth > maxWidth ? maxWidth / textWidth : 1;
 
-      currentWidth += context.measureText(entity).width;
-    } else {
-      // Emoji case
-      const emoji = await loadTwemojiImageByUrl(entity.url);
-
-      context.drawImage(
-        emoji,
-        textLeftMargin + x + currentWidth + emojiSideMargin,
-        y + emojiTopMargin - baseLine,
-        fontSize,
-        fontSize
-      );
-
-      currentWidth += fontSize + (emojiSideMargin * 2);
-    }
+  if (scale !== 1) {
+    context.save();
+    context.scale(scale, 1);
+    x = x / scale;
   }
 
-  // Restore
-  if (textAlign) {
-    context.textAlign = textAlign;
+  try {
+    for (let i = 0; i < textEntities.length; i++) {
+      const entity = textEntities[i];
+      if (typeof entity === 'string') {
+        // Common text case
+        if (fillType === 'fill') {
+          context.fillText(entity, textLeftMargin + x + currentWidth, y);
+        } else {
+          context.strokeText(entity, textLeftMargin + x + currentWidth, y);
+        }
+
+        currentWidth += context.measureText(entity).width;
+      } else {
+        // Emoji case
+        const emoji = await loadTwemojiImageByUrl(entity.url);
+
+        context.drawImage(
+          emoji,
+          textLeftMargin + x + currentWidth + emojiSideMargin,
+          y + emojiTopMargin - baseLine,
+          fontSize,
+          fontSize
+        );
+
+        currentWidth += fontSize + (emojiSideMargin * 2);
+      }
+    }
+  } finally {
+    // Restore, even if an emoji failed to load
+    if (scale !== 1) {
+      context.restore();
+    }
+
+    if (textAlign) {
+      context.textAlign = textAlign;
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "node-canvas-with-twemoji-and-discord-emoji",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "A fork of node-canvas-with-twemoji with Discord emoji support.",
   "main": "src/index.js",
   "types": "src/index.d.ts",
@@ -9,7 +9,7 @@
   },
   "author": "flazepe",
   "dependencies": {
-    "twemoji-parser": "^14.0.0"
+    "@twemoji/parser": "^17.0.2"
   },
   "peerDependencies": {
     "@napi-rs/canvas": "*"

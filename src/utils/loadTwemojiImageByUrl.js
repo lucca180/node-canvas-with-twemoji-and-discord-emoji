@@ -2,15 +2,14 @@ const { loadImage } = require('@napi-rs/canvas');
 
 const cachedTwemojiImages = new Map();
 
-module.exports =  async function loadTwemojiImageByUrl (url) {
-  return new Promise(async (res) => {
-    if (cachedTwemojiImages.has(url)) {
-      return res(cachedTwemojiImages.get(url));
-    }
+// Rejects when the image can't be loaded, so the caller is not left waiting forever
+module.exports = async function loadTwemojiImageByUrl (url) {
+  if (cachedTwemojiImages.has(url)) {
+    return cachedTwemojiImages.get(url);
+  }
 
-    const image = await loadImage(url);
-    if (!url.includes("discord")) cachedTwemojiImages.set(url, image);
+  const image = await loadImage(url);
+  if (!url.includes("discord")) cachedTwemojiImages.set(url, image);
 
-    return res(image);
-  });
+  return image;
 }

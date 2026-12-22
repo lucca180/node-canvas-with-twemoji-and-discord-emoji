@@ -1,4 +1,4 @@
-const { parse } = require('twemoji-parser');
+const { parse } = require('@twemoji/parser');
 
 /*
  * Split Text
@@ -30,8 +30,8 @@ module.exports = function splitEntitiesFromText(text) {
     assetType: 'svg',
     buildUrl: (codepoints, assetType) =>
       assetType === 'png'
-        ? `https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/${ codepoints }.png`
-        : `https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/${ codepoints }.svg`,
+        ? `https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/72x72/${ codepoints }.png`
+        : `https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/${ codepoints }.svg`,
   });
 
   let unparsedText = text;
